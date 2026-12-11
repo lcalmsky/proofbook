@@ -1,0 +1,19 @@
+{
+  "name": "proofbook",
+  "owner": {
+    "name": "lcalmsky"
+  },
+  "metadata": {
+    "description": "Verified changes as product-manual style guide pages",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "proofbook",
+      "source": "./",
+      "description": "Turn a change your agent verified into a product-manual style guide page with step screenshots, numbered marks, independent verdicts, folded evidence, and a deploy announcement slide.",
+      "category": "productivity",
+      "tags": ["verification", "manual", "guide", "screenshots"]
+    }
+  ]
+}

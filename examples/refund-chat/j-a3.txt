@@ -1,0 +1,2 @@
+VM_VERDICT criterion=a3 verdict=pass
+화면과 기록이 기대한 결과와 일치합니다.

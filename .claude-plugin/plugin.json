@@ -1,0 +1,13 @@
+{
+  "name": "proofbook",
+  "description": "Turn a change your agent verified into a product-manual style guide: step screenshots with numbered marks, an independent verdict per scenario, raw evidence in fold-outs, and a one-page deploy announcement slide.",
+  "version": "0.1.0",
+  "author": {
+    "name": "lcalmsky",
+    "url": "https://github.com/lcalmsky"
+  },
+  "homepage": "https://github.com/lcalmsky/proofbook",
+  "repository": "https://github.com/lcalmsky/proofbook",
+  "license": "MIT",
+  "keywords": ["verification", "manual", "guide", "screenshots", "claude-code", "skills"]
+}
