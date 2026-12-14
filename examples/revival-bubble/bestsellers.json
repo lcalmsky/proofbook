@@ -1,0 +1,37 @@
+{
+ "request": "GET /bestsellers?days=30",
+ "status": 200,
+ "elapsed_ms": 412,
+ "items": [
+  {
+   "rank": 1,
+   "name": "린넨 오버셔츠",
+   "price": 89000,
+   "sold": 3,
+   "source": "on_sale"
+  },
+  {
+   "rank": 2,
+   "name": "스톤 머그컵",
+   "price": 24000,
+   "sold": 0,
+   "source": "on_sale"
+  },
+  {
+   "rank": 3,
+   "name": "캔버스 토트백",
+   "price": 39000,
+   "sold": 0,
+   "source": "on_sale"
+  }
+ ],
+ "created_bubble": {
+  "id": "bubble-35",
+  "text": "요즘 베스트셀러예요",
+  "items": [
+   "린넨 오버셔츠",
+   "스톤 머그컵",
+   "캔버스 토트백"
+  ]
+ }
+}

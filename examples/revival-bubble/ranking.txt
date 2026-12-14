@@ -1,0 +1,11 @@
+$ bench bestsellers --repeat 20
+20/20 status=200
+p50=402ms p95=568ms max=581ms
+
+$ compare-ranking --days 30
+sales report rows: 1 (린넨 오버셔츠, net 3)
+response ranked rows: 1, filled from on-sale items: 2
+order compared: 1 row only
+
+$ npm test -- ranking
+Tests  48 passed (48)

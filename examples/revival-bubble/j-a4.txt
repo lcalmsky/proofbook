@@ -1,0 +1,2 @@
+VM_VERDICT criterion=a4 verdict=pass
+닫기, 이어 하기, 마치기, 켜기의 각 결과가 화면에 그대로 보입니다.

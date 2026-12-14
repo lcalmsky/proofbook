@@ -30,9 +30,12 @@ proofbook 은 검증 결과를 사람이 따라 읽을 수 있는 매뉴얼로 �
 
 ![배포 요약 장표](docs/images/3-slide.png)
 
-예시 전체는 [examples/refund-chat/manual.html](examples/refund-chat/manual.html) 에 있습니다.
-가상의 서비스로 만든 예시이고, GitHub 에서는 소스로 보이니 내려받아 브라우저로 여세요.
-`examples/refund-chat/rebuild.sh` 를 실행하면 같은 예시를 `run/` 에 다시 만듭니다.
+예시는 두 개입니다. GitHub 에서는 소스로 보이니 내려받아 브라우저로 여세요.
+
+- [examples/refund-chat/manual.html](examples/refund-chat/manual.html): 시나리오 3개의 작은 예시
+- [examples/revival-bubble/manual.html](examples/revival-bubble/manual.html): 화면 12장, 실패 판정 1개, 화면 없는 시나리오 2개가 들어간 큰 예시
+
+캡처를 누르면 크게 보입니다. 각 폴더의 `rebuild.sh` 를 실행하면 같은 예시를 `run/` 에 다시 만듭니다.
 
 ## 지키는 규칙
 

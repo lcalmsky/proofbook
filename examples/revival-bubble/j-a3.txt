@@ -1,0 +1,2 @@
+VM_VERDICT criterion=a3 verdict=pass
+다섯 화면 모두 상담창과 상품 카드가 먼저 보이고, 상황별 모양이 기준과 같습니다.

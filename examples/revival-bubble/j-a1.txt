@@ -1,0 +1,2 @@
+VM_VERDICT criterion=a1 verdict=pass
+응답의 상품 3개와 만든 말풍선의 상품, 문구, 순서가 같습니다.
