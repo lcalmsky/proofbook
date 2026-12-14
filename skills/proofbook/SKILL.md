@@ -46,7 +46,7 @@ missing:
 
 ### 2. Create the run
 
-Pick a run directory (for example `./verify-guide/<short-name>`), write `contract.json`
+Pick a run directory (for example `./proofbook/<short-name>`), write `contract.json`
 (see `scripts/REFERENCE.md`), then:
 
 ```bash
@@ -127,6 +127,7 @@ tampered). If it prints `BLOCK:` lines, fix those and run both again.
 
 Look at `<run dir>/manual.html` yourself at desktop and phone width: confirm each numbered
 box sits on its target, and fix the `marks` and re-run `add`, `judge`, `build` if not.
+Click one capture: it opens enlarged with the same boxes, and a second click closes it.
 
 ### 6. Hand over
 

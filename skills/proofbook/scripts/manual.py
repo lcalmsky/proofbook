@@ -1536,8 +1536,23 @@ body{font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all
 .slabel{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--accent)}
 .inst{margin:0;font-size:21px;line-height:1.6;color:var(--ink);font-weight:600}
 .step figure{margin:0}
-.shot{position:relative;width:380px}
+.shot{position:relative;display:block;width:380px}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(25,31,40,.06)}
+.zt{position:absolute;opacity:0;pointer-events:none}
+.zoom{display:block;cursor:zoom-in}
+.zoom:hover .shot img{box-shadow:0 6px 22px rgba(25,31,40,.16)}
+.zt:focus-visible + .zoom .shot img{outline:3px solid var(--accent);outline-offset:3px}
+.zhint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;
+  border-radius:999px;background:rgba(25,31,40,.78);color:#FFFFFF;font-size:13px;font-weight:600;line-height:1;pointer-events:none}
+.zhint .zout{display:none}
+.zt:checked + .zoom{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 24px 72px;background:rgba(25,31,40,.9);cursor:zoom-out;overflow:auto}
+.zt:checked + .zoom .shot{display:inline-block;width:auto;max-width:none}
+.zt:checked + .zoom .shot img{width:auto;max-width:min(1440px,calc(100vw - 48px));max-height:calc(100vh - 104px);border-radius:12px;box-shadow:0 12px 48px rgba(0,0,0,.35)}
+.zt:checked + .zoom .zhint{position:fixed;right:auto;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;font-size:14px;background:rgba(255,255,255,.14)}
+.zt:checked + .zoom .zhint .zin{display:none}
+.zt:checked + .zoom .zhint .zout{display:inline}
+html:has(.zt:checked){overflow:hidden}
 .pin{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
   background:var(--accent);color:#FFFFFF;font-size:15px;font-weight:700;line-height:1;box-shadow:0 0 0 3px #FFFFFF}
 .shot .pin{position:absolute;transform:translate(-50%,-50%)}
@@ -1714,6 +1729,14 @@ NO_CAPTURE = (
 )
 
 
+ZOOM_HINT = (
+    '<span class="zhint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" '
+    'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+    'stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+    '<span class="zin">크게 보기</span><span class="zout">클릭하면 닫힙니다</span></span>'
+)
+
+
 def render_figure(path: Path, caption: Any, marks: list) -> str:
     uri = data_uri(path.read_bytes())
     if uri is None:
@@ -1740,9 +1763,14 @@ def render_figure(path: Path, caption: Any, marks: list) -> str:
     figcaption = (
         f"<figcaption>{html.escape(caption_text)}</figcaption>" if caption_text else ""
     )
+    # Click-to-zoom without scripts: a hidden checkbox toggles the same frame into a
+    # full-screen overlay, so the numbered boxes scale with the capture.
+    zoom_id = "z" + hashlib.sha1(str(path).encode("utf-8")).hexdigest()[:10]
     return (
-        f'<figure><div class="shot"><img alt="{html.escape(caption_text)}" src="{uri}">'
-        f'{"".join(pins)}</div>{figcaption}</figure>'
+        f'<figure><input type="checkbox" class="zt" id="{zoom_id}">'
+        f'<label class="zoom" for="{zoom_id}" title="클릭하면 크게 봅니다">'
+        f'<span class="shot"><img alt="{html.escape(caption_text)}" src="{uri}">'
+        f'{"".join(pins)}{ZOOM_HINT}</span></label>{figcaption}</figure>'
     )
 
 
